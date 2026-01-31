@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card</title>
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background-color:burlywood;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+
+        }
+        .card{
+            background-color:bisque;
+            border-radius: 15px;
+            border:4px solid gold;
+            width:350px;
+            padding:30px 20px;
+            text-align: center;
+            box-shadow:0 8px 20px rgba(0,0,0,0,2);
+            animation:fadeln 1s ease forwards;
+        }
+        .card img{
+            width:120px;
+            height:120px;
+            border-radius: 50%;
+            border:4px solid gold;
+            object-fit:cover;
+            animation:popln 0.8s ease forwards;
+            cursor:pointer;
+
+        }
+        .card h2{
+            margin: 15px 0 5px 0;
+            font-size: 22px;
+            color: black;
+
+        }
+        .card h3{
+            margin: 0 0 15px 0;
+            font-weight: normal;
+            color: black;
+
+        }
+        .card p{
+            font-size: 14px;
+            color:rgb(red, green, blue);
+            line-height: 1.5;
+            margin-bottom: 20px;
+
+        }
+        .skill{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+
+        }
+        .skill span{
+            background-color:lightslategrey;
+            color: white;
+            padding:5px 10px;
+            border-radius: 12px;
+            transition:transform 0.3s,background-color 0.3s;
+            cursor:pointer;
+        }
+        .skill span:hover{
+            transform:scale(1.1);
+            background-color: green;
+        }
+        .btn{
+            display:flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+
+        }
+        .btn-bottom{
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight:bold;
+            transition:transform 0.3s,background-color 0.3s;
+
+        }
+        .btn-contact{
+            background-color:blueviolet;
+            color: honeydew;
+        }
+        .btn-contact:hover{
+            background-color: rgb(210, 76, 14);
+            transform:scale(1.05);
+
+        }
+        .btn-cv{
+            background-color: rgb(200, 62, 200);
+            color: rgb(109, 208, 208);
+
+        }
+        .btn-cv:hover{
+            background-color: rgb(22, 16, 16);
+            transform:scale(1.05);
+        }
+        .footer{
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: black;
+            margin-top: 10px;
+
+        }
+        @keyframes fadIn{
+            from{opacity: 0;transform:translateY(2px);}
+            to{opacity: 1;transform: translateY(0);}
+
+
+        }
+        @keyframes popIn{
+            from{opacity: 0;transform:scale(0.5);}
+            to{opacity: 1;transform: scale(1);}
+        }
+
+
+        
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="sagar2.jpeg" alt="Profile Photo">
+
+        <h2>SAGAR KR</h2>
+        <h3>Bachelor of computer application</h3>
+
+        <p>
+            I am Bachelor of computer applications Student in SJRC college,got
+            Learning about new technologies always fascinates me.
+            I aspire to built new tech which help solving day-to-day problems.
+        </p>
+        <div class="skill">
+            <span>Python programming</span>
+            <span>C</span>
+            <span>Google Cloud Computing</span>
+            <span>Java</span>
+            <span>C++</span>
+            <span>Machine Learning fundamentals</span>
+        </div>
+        <div class="footer">
+            <button class="btn-contact">Contact Me</button>
+            <button class="btn-cv">Download CV</button>
+        </div>
+
+
+    </div>
+    <script>
+        document.querySelector(".btn-contact").addEventListener("click",function()
+        {
+        alert("Contact Details:\n\nEmail:sagarsagukr007@gmail.com\nphone.no:8951292551");
+        });
+
+        document.querySelector(".btn-cv").addEventListener("click",function(){
+        alert("CV download will start soon");});
+
+        let skill=document.querySelectorAll(".skill span");
+        skill.forEach(function(skill){
+            skill.addEventListener("click",function(){
+                alert("SKILLS:"+this.innerText);
+            });
+        });
+
+        document.querySelector(".card img").addEventListener("click",function(){
+            alert("hello welcome to my portfolio!");
+        });
+        
+       </script>   
+</body>
+</html>
